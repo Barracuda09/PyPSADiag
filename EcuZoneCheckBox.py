@@ -68,6 +68,13 @@ class EcuZoneCheckBox(QCheckBox):
     def isCheckBoxChanged(self, virginWrite: bool):
         return self.isEnabled() and not(self.itemReadOnly) and self.initialValue != 0 and self.initialValue != self.checkState()
 
+    def getDecimalValue(self):
+        if not self.isEnabled():
+            return ""
+        if self.checkState() == Qt.Checked:
+            return "1"
+        return "0"
+
     def getValuesAsCSV(self):
         value = "Disabled"
         if self.isEnabled():
