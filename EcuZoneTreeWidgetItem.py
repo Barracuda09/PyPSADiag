@@ -47,6 +47,7 @@ class EcuZoneTreeWidgetItem(QTreeWidgetItem):
 
     def addItem(self, tree: QTreeWidgetItem, widget):
         tree.setItemWidget(self, 2, widget)
+        tree.trackDecimalValue(self, widget)
 
     def getValuesAsCSV(self):
         widget = self.treeWidget().itemWidget(self, 2)
@@ -62,6 +63,7 @@ class EcuZoneTreeWidgetItem(QTreeWidgetItem):
     def clearZoneListValues(self):
         widget = self.treeWidget().itemWidget(self, 2)
         widget.clearZoneValue()
+        self.treeWidget().refreshDecimalValue(self)
 
     def getZoneAndHex(self, virginWrite: bool()):
         widget = self.treeWidget().itemWidget(self, 2)
@@ -81,4 +83,5 @@ class EcuZoneTreeWidgetItem(QTreeWidgetItem):
         elif isinstance(widget, EcuZoneCheckBox):
             widget.changeZoneOption(data, valueType)
         elif isinstance(widget, EcuZoneComboBox):
-            widget.changeZoneOption(data, valueType) 
+            widget.changeZoneOption(data, valueType)
+        cellItem.treeWidget().refreshDecimalValue(cellItem) 

@@ -49,12 +49,14 @@ class EcuMultiZoneTreeWidgetItem(QTreeWidgetItem):
         widget.setReadOnly(True)
         tree.setItemWidget(self, 2, widget)
         self.__setupConnections(widget)
+        tree.trackDecimalValue(self, widget)
 
     def addChildWidgetItem(self, tree: QTreeWidget, label, widget):
         level = EcuZoneTreeWidgetItem(self, None, "", label)
         level.setToolTip(1, i18n().tr(label))
         tree.setItemWidget(level, 2, widget)
         self.__setupConnections(widget)
+        tree.trackDecimalValue(level, widget)
 
     def __setupConnections(self, widget):
         if isinstance(widget, EcuZoneLineEdit):
@@ -151,6 +153,11 @@ class EcuMultiZoneTreeWidgetItem(QTreeWidgetItem):
                 p.setColor(QPalette.Button, PyPSADiagGUI.RED)
                 widget.setPalette(p)
                 widget.setEnabled(False)
+        tree = self.treeWidget()
+        if tree is not None:
+            tree.refreshDecimalValue(self)
+            for index in range(self.childCount()):
+                tree.refreshDecimalValue(self.child(index))
 
     def __clearWidget(self, widget, cellItem):
         widget.clearZoneValue()
@@ -161,6 +168,9 @@ class EcuMultiZoneTreeWidgetItem(QTreeWidgetItem):
         cellItem.setHidden(False)
         # Clear the variant-mismatch marker
         cellItem.setData(0, Qt.UserRole + 1, None)
+        tree = cellItem.treeWidget()
+        if tree is not None:
+            tree.refreshDecimalValue(cellItem)
 
 
     def __update(self):

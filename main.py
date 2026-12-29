@@ -26,7 +26,7 @@ import csv
 import time
 import os
 from datetime import datetime
-from PySide6.QtCore import Qt, Slot, QIODevice, QTranslator, QEventLoop
+from PySide6.QtCore import Qt, Slot, QIODevice, QTranslator, QEventLoop, QStandardPaths
 from PySide6.QtWidgets import (QApplication, QMainWindow, QFileDialog, QMessageBox,
                                QDialog, QVBoxLayout, QLabel, QPushButton, QHBoxLayout,
                                QPlainTextEdit, QGroupBox, QGridLayout)
@@ -819,11 +819,30 @@ class MainWindow(QMainWindow):
             self.ui.canFrameSnifferAction.setEnabled(True)
             self.updateEcuTxRxLabel()
 
+    def _readZoneCsvSuggestion(self):
+        label = self.ui.ecuComboBox.currentText().strip()
+        if self.ui.ecuComboBox.currentIndex() > 0 and isinstance(getattr(self, "ecuObjectList", None), dict):
+            zones = self.ecuObjectList.get("zones", self.ecuObjectList.get("ecu", {}))
+            if isinstance(zones, dict):
+                zoneObject = zones.get(self.ui.ecuComboBox.currentText())
+                if isinstance(zoneObject, dict) and str(zoneObject.get("name", "")).strip():
+                    label = str(zoneObject["name"]).strip()
+        cleaned = "".join(ch if ch not in '<>:"/\\|?*' and ord(ch) >= 32 else " " for ch in label)
+        cleaned = " ".join(cleaned.split()).strip(" .")
+        if not cleaned:
+            cleaned = "zone"
+        stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        desktop = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DesktopLocation)
+        if not desktop or not os.path.isdir(desktop):
+            desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+            if not os.path.isdir(desktop):
+                desktop = os.path.expanduser("~")
+        return os.path.normpath(os.path.join(desktop, "%s_%s.csv" % (cleaned, stamp)))
+
     @Slot()
     def readZone(self):
         if self.serialController.isOpen():
-            path = os.path.join(os.path.dirname(__file__), "csv")
-            fileName = QFileDialog.getSaveFileName(self, i18n().tr("Save CSV Zone File"), path, i18n().tr("CSV Files") + "(*.csv)")
+            fileName = QFileDialog.getSaveFileName(self, i18n().tr("Save CSV Zone File"), self._readZoneCsvSuggestion(), i18n().tr("CSV Files") + "(*.csv)")
             if fileName[0] == "":
                 return
 
