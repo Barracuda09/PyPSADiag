@@ -627,6 +627,7 @@
                 },
                 {
                     "extra_name": "CFG_FS1_CMB_TYPE_FUNCT_ARCHI_000",
+                    "zoneLength": [22, 23, 24],
                     "name_original": "CFG_FS1_CMB_TYPE_FUNCT_ARCHI_000",
                     "name": "CFG_FS1_CMB_TYPE_FUNCT_ARCHI_000",
                     "byte": 21,
@@ -636,6 +637,7 @@
                 },
                 {
                     "extra_name": "CFG_FS0_CMB_GAUGE_EN_CLIM_EL_DIG_000",
+                    "zoneLength": [22, 23, 24],
                     "name_original": "CFG_FS0_CMB_GAUGE_EN_CLIM_EL_DIG_000",
                     "name": "CFG_FS0_CMB_GAUGE_EN_CLIM_EL_DIG_000",
                     "byte": 21,
@@ -645,6 +647,7 @@
                 },
                 {
                     "extra_name": "CFG_FRZ_CMB_PLV_VALIDATION_TYPE_000",
+                    "zoneLength": [22, 23, 24],
                     "name_original": "CFG_FRZ_CMB_PLV_VALIDATION_TYPE_000",
                     "name": "CFG_FRZ_CMB_PLV_VALIDATION_TYPE_000",
                     "byte": 21,
@@ -654,6 +657,7 @@
                 },
                 {
                     "extra_name": "CFG_GBC_CMB_BR_MODE_MEMORIZATION_000",
+                    "zoneLength": [23, 24],
                     "name_original": "CFG_GBC_CMB_BR_MODE_MEMORIZATION_000",
                     "name": "CFG_GBC_CMB_BR_MODE_MEMORIZATION_000",
                     "byte": 22,
@@ -663,6 +667,7 @@
                 },
                 {
                     "extra_name": "CFG_GBB_CMB_TELLTAL_PARK_BR_TYPE_000",
+                    "zoneLength": [23, 24],
                     "name_original": "CFG_GBB_CMB_TELLTAL_PARK_BR_TYPE_000",
                     "name": "Type of parking brake",
                     "byte": 22,
@@ -1938,6 +1943,7 @@
                 },
                 {
                     "extra_name": "UNKNOWN_2200_B7_BIT0",
+                    "zoneLength": 8,
                     "name_original": "U2200_B7_0",
                     "name": "IVI Theme",
                     "byte": 7,
@@ -2242,6 +2248,7 @@
                 },
                 {
                     "extra_name": "CFG_E1N_CMB_WLC_BRIGHT_AMBIENCE_000",
+                    "zoneLength": [9, 10],
                     "name_original": "CFG_E1N_CMB_WLC_BRIGHT_AMBIENCE_000",
                     "name": "CFG_E1N_CMB_WLC_BRIGHT_AMBIENCE_000",
                     "byte": 8,
@@ -2338,4 +2345,4 @@
             "form_type": "string"
         }
     }
-}
+} 
