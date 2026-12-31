@@ -127,6 +127,14 @@ class EcuZoneComboBox(QComboBox):
     def isComboBoxChanged(self, virginWrite: bool):
         return self.isEnabled() and not(self.itemReadOnly) and self.initialValue != self.currentIndex()
 
+    def getDecimalValue(self):
+        if not self.isEnabled() or self.currentIndex() < 0:
+            return ""
+        try:
+            return str(self.getItemDataAsInt(self.currentIndex()))
+        except (TypeError, ValueError):
+            return ""
+
     def getValuesAsCSV(self):
         value = "Disabled"
         if self.isEnabled():

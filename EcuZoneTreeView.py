@@ -179,8 +179,8 @@ class EcuZoneTreeViewWidget(QTreeWidget):
         super(EcuZoneTreeViewWidget, self).__init__(parent)
         self.hideZones = False
         self.searchText = ""
-        self.setColumnCount(3)
-        headers = [i18n().tr("Zone"), i18n().tr("Zone Description"), i18n().tr("Options")]
+        self.setColumnCount(4)
+        headers = [i18n().tr("Zone"), i18n().tr("Zone Description"), i18n().tr("Options"), i18n().tr("Decimal")]
         self.setHeaderLabels(headers)
         self.setSelectionMode(QTreeWidget.NoSelection)
         self.setFocusPolicy(Qt.NoFocus)
@@ -259,31 +259,50 @@ class EcuZoneTreeViewWidget(QTreeWidget):
         self.setColumnWidth(0, 70)
         self.setColumnWidth(1, 400)
         self.setColumnWidth(2, 350)
+        self.setColumnWidth(3, 90)
+
+    def trackDecimalValue(self, item, widget):
+        def refresh(*_args):
+            self.refreshDecimalValue(item)
+        if isinstance(widget, EcuZoneLineEdit):
+            widget.textChanged.connect(refresh)
+        elif isinstance(widget, EcuZoneCheckBox):
+            widget.checkStateChanged.connect(refresh)
+        elif isinstance(widget, EcuZoneComboBox):
+            widget.currentIndexChanged.connect(refresh)
+        self.refreshDecimalValue(item)
+
+    def refreshDecimalValue(self, item):
+        widget = self.itemWidget(item, 2)
+        text = ""
+        if widget is not None and widget.isEnabled() and hasattr(widget, "getDecimalValue"):
+            text = widget.getDecimalValue()
+        item.setText(3, text)
+        item.setTextAlignment(3, Qt.AlignRight | Qt.AlignVCenter)
+        item.setToolTip(3, text)
+
+    def paintRow(self, item, color):
+        for column in range(self.columnCount()):
+            item.setBackground(column, color)
 
     def markItemAsRootLevel(self, item):
-        item.setBackground(0, PyPSADiagGUI.DARK_GREEN)
-        item.setBackground(1, PyPSADiagGUI.DARK_GREEN)
-        item.setBackground(2, PyPSADiagGUI.DARK_GREEN)
+        self.paintRow(item, PyPSADiagGUI.DARK_GREEN)
 
     def markItemValueOutOfRange(self, item):
-        item.setBackground(0, PyPSADiagGUI.ORANGE)
-        item.setBackground(1, PyPSADiagGUI.ORANGE)
-        item.setBackground(2, PyPSADiagGUI.ORANGE)
+        self.paintRow(item, PyPSADiagGUI.ORANGE)
 
     def markItemNoResponse(self, item):
         widget = item.treeWidget().itemWidget(item, 2)
         widget.setDisabled(True)
-        item.setBackground(0, PyPSADiagGUI.DARK_RED)
-        item.setBackground(1, PyPSADiagGUI.DARK_RED)
-        item.setBackground(2, PyPSADiagGUI.DARK_RED)
+        self.paintRow(item, PyPSADiagGUI.DARK_RED)
+        self.refreshDecimalValue(item)
 
     def markItemAsNormal(self, item):
         widget = item.treeWidget().itemWidget(item, 2)
         if widget.isEnabled() == False:
             widget.setDisabled(False)
-            item.setBackground(0, PyPSADiagGUI.BASE_COLOR)
-            item.setBackground(1, PyPSADiagGUI.BASE_COLOR)
-            item.setBackground(2, PyPSADiagGUI.BASE_COLOR)
+            self.paintRow(item, PyPSADiagGUI.BASE_COLOR)
+        self.refreshDecimalValue(item)
 
     def hideNoResponseZones(self, hide: bool()):
         self.hideZones = hide

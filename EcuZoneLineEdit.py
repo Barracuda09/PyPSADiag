@@ -203,6 +203,25 @@ class EcuZoneLineEdit(QLineEdit):
 
         return value.upper()
 
+    def getDecimalValue(self):
+        text = self.text().strip()
+        if not text or not self.isEnabled():
+            return ""
+        zoneType = self.zoneObject.get("type", "")
+        if self.asciiByteRange or self.valueType in ("string_ascii", "string_date") or zoneType in (
+                "string_ascii", "string_date", "zi_tool", "zi_sup", "zi_sys", "zi_cal"):
+            return ""
+        # Masked, scaled, int and mileage fields already show a decimal number.
+        if ("mask" in self.zoneObject or self.scale is not None
+                or self.valueType in ("int", "mileage") or zoneType in ("int", "mileage")):
+            return text
+        if all(char in "0123456789abcdefABCDEF" for char in text):
+            try:
+                return str(int(text, 16))
+            except ValueError:
+                return ""
+        return ""
+
     def getValuesAsCSV(self):
         if self.isEnabled():
             if self.signed and not self.hasAcceptableInput():
